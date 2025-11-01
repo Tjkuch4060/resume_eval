@@ -1,0 +1,38 @@
+
+generator client {
+    provider = "prisma-client-js"
+    binaryTargets = ["native", "linux-musl-arm64-openssl-3.0.x"]
+    output = "/home/ubuntu/resume_evaluator/nextjs_space/node_modules/.prisma/client"
+}
+
+datasource db {
+    provider = "postgresql"
+    url      = env("DATABASE_URL")
+}
+
+model ResumeEvaluation {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  resumeText String
+
+  overallGrade String
+  overallScore Int
+
+  formattingGrade    String
+  contentGrade       String
+  atsGrade          String
+  grammarGrade       String
+  completenessGrade  String
+  industryGrade      String
+
+  sectionBreakdown   String
+  recommendations    String
+  strengths          String
+  weaknesses         String
+
+  sessionId String?
+
+  @@map("resume_evaluations")
+}
